@@ -1,0 +1,10 @@
+{
+  "name": "lendpool",
+  "version": "1.0.0",
+  "description": "Single-asset lending pool: Solidity contract and a tested JavaScript reference model",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
