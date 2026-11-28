@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LendPool: Lending Protocol | Usman Aslam</title><meta name="description" content="Single-asset lending pool where suppliers earn interest and borrowers post collateral. A Solidity contract plus a tested JavaScript reference model with interest indexes and liquidations.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{background:#131723;color:#e6e9f2;font:16px/1.7 Poppins,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#4f9dff;text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:22px 20px}
+.top b{font-weight:800;letter-spacing:1px;color:#fff}
+.hero{max-width:980px;margin:10px auto 0;padding:0 20px}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.2;color:#fff;margin:6px 0 12px}
+.lead{color:#aab2c8;font-size:1.08rem;max-width:760px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tags span{font-size:.78rem;padding:3px 12px;border-radius:999px;background:rgba(79,157,255,.14);border:1px solid #2a3350}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 26px}.btns a{padding:10px 20px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid #2a3350;color:#e6e9f2}
+.btns a.p{background:linear-gradient(90deg,#4f9dff,#8b5cf6);border:0;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:980px;margin:0 auto;padding:0 20px}
+.gal img{width:100%;border-radius:14px;border:1px solid #2a3350;display:block;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+main{max-width:980px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr;gap:34px}
+section h2{font-size:1.25rem;color:#fff;margin:26px 0 8px}section h2:first-child{margin-top:0}
+p,ul,ol,pre{margin:0 0 14px;color:#c4cadb}ul,ol{padding-left:22px}
+code{background:#1d2335;padding:1px 6px;border-radius:6px;font-size:.88em;color:#a5d6ff}
+pre{background:#0d1117;border:1px solid #2a3140;border-radius:12px;padding:14px 16px;overflow:auto;font-size:.88rem;color:#e6e9f2}
+aside .box{background:#1b2133;border:1px solid #2a3350;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+aside h3{font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase;color:#8b93ab;margin-bottom:8px}
+.big{font-size:1.6rem;font-weight:800;color:#3fb950}
+footer{text-align:center;padding:28px;border-top:1px solid #2a3350;color:#8b93ab;font-size:.88rem}
+@media(max-width:760px){main{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><b>USMAN ASLAM</b><a href="https://usmanaslam402.github.io/#projects">&larr; All projects</a></div>
+<header class="hero"><h1>LendPool: Lending Protocol</h1><p class="lead">Single-asset lending pool where suppliers earn interest and borrowers post collateral. A Solidity contract plus a tested JavaScript reference model with interest indexes and liquidations.</p><div class="tags"><span>Solidity</span><span>JavaScript</span></div>
+<div class="btns"><a class="p" href="https://github.com/usmanaslam402/lendpool">View source on GitHub</a><a href="https://usmanaslam402.github.io/">Portfolio home</a></div></header>
+<div class="gal"><img src="https://usmanaslam402.github.io/images/lendpool-1.jpg" alt="LendPool: Lending Protocol preview 1"><img src="https://usmanaslam402.github.io/images/lendpool-2.jpg" alt="LendPool: Lending Protocol preview 2"></div>
+<main><section><h2>Overview</h2>
+<p>A small single-asset lending pool. Suppliers deposit a stablecoin and earn interest, borrowers post ETH as collateral and borrow against it, and anyone can liquidate positions that fall below the safety threshold.</p>
+<p>The repo has two parts that follow the same rules:</p>
+<ul><li><code>src/pool.js</code> is a JavaScript reference model with a test suite. It is the quickest way to see how the maths behaves.</li><li><code>contracts/LendingPool.sol</code> is the Solidity version of the same design.</li></ul>
+<p>The contract is a learning project. It has not been audited and uses an owner-set price instead of a real oracle, so don&#x27;t deploy it with real funds.</p>
+<h2>How it works</h2>
+<p>Interest rates depend on utilization (borrows divided by deposits). Below an optimal utilization of 80% the rate climbs slowly, and above it the rate climbs steeply to pull liquidity back in. Suppliers receive the borrow interest minus a 10% reserve cut.</p>
+<p>Balances are stored as scaled amounts multiplied by a growing index, so interest accrues for every account without looping over users.</p>
+<p>A borrower can take out up to 75% of their collateral&#x27;s value. A position becomes liquidatable when collateral value times 0.8 drops below the debt. A liquidator can repay at most half the debt in one call and receives the repaid value in collateral plus a 5% bonus.</p>
+<h2>Run the tests</h2>
+<pre>npm test</pre>
+<p>Needs Node 20 or later and no dependencies.</p></section>
+<aside><div class="box"><h3>Tests</h3><div class="big">9 passing</div><p style="margin:6px 0 0;font-size:.88rem">Output captured from a real run of the project's test suite.</p></div>
+<div class="box"><h3>Stack</h3><p style="margin:0">Solidity, JavaScript</p></div>
+<div class="box"><h3>Status</h3><p style="margin:0;font-size:.9rem">Learning and portfolio project. Not audited and not for production use.</p></div></aside></main>
+<footer>&copy; 2026 Usman Aslam. All rights reserved.</footer></body></html>
